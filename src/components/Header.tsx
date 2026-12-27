@@ -111,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         {grandTotal !== undefined && (
           <div className="pt-2 border-t border-[#243e68]/80 dark:border-[#1d3250] flex items-center justify-center px-0.5 text-center">
-            <div className="text-sm min-[360px]:text-base sm:text-xl font-black text-white tracking-tight whitespace-nowrap truncate text-center">
+            <div className="text-base min-[360px]:text-lg sm:text-[22px] font-black text-white tracking-tight whitespace-nowrap truncate text-center">
               {formatCurrencyBRL(grandTotal)}
             </div>
           </div>
