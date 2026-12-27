@@ -403,6 +403,8 @@ export default function App() {
   const totalCount = currentObraExpenses.length;
 
   // Filtered expenses for active obra (sorted: latest launch on top down to the first launch)
+  const trimmedSearch = searchTerm.trim();
+  const normalizedSearch = trimmedSearch.toLowerCase();
   const filteredExpenses = currentObraExpenses
     .filter((e) => {
       const matchesCategory =
@@ -411,13 +413,15 @@ export default function App() {
         (selectedCategory === 'mao_de_obra' && e.category === 'mao_de_obra');
 
       const matchesSearch =
-        !searchTerm.trim() ||
-        e.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        e.date.includes(searchTerm);
+        !normalizedSearch ||
+        e.description.toLowerCase().includes(normalizedSearch) ||
+        e.date.includes(trimmedSearch);
 
       return matchesCategory && matchesSearch;
     })
     .sort(compareExpensesNewestFirst);
+
+  const filteredTotal = filteredExpenses.reduce((acc, curr) => acc + curr.amount, 0);
 
   // Obra Management Handlers
   const handleSelectObra = (obraId: string) => {
@@ -741,9 +745,20 @@ export default function App() {
                 placeholder="Buscar lançamento..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-7 pr-3 py-1 bg-white dark:bg-[#132238] border border-slate-200 dark:border-[#223d66] rounded-lg text-xs text-slate-700 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs transition-all"
+                className="w-full pl-7 pr-7 py-1 bg-white dark:bg-[#132238] border border-slate-200 dark:border-[#223d66] rounded-lg text-xs text-slate-700 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-2xs transition-all"
               />
               <Search className="w-3.5 h-3.5 text-slate-400 dark:text-slate-500 absolute left-2 top-2 pointer-events-none" />
+              {searchTerm && (
+                <button
+                  type="button"
+                  onClick={() => setSearchTerm('')}
+                  title="Limpar busca"
+                  aria-label="Limpar busca"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 p-0.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 rounded transition-colors cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
@@ -767,6 +782,22 @@ export default function App() {
             </div>
 
           </div>
+
+          {/* Search Results Total Bar */}
+          {trimmedSearch && (
+            <div className="mt-1.5 flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-[#132238] border border-blue-400/80 dark:border-blue-500/50 shadow-2xs">
+              <div className="text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 truncate min-w-0">
+                <span>Total para </span>
+                <span className="font-bold text-slate-800 dark:text-slate-100">"{trimmedSearch}"</span>
+                <span className="text-slate-400 dark:text-slate-400">
+                  {' '}({filteredExpenses.length === 1 ? '1 item' : `${filteredExpenses.length} itens`})
+                </span>
+              </div>
+              <span className="text-xs sm:text-sm font-bold text-blue-600 dark:text-blue-400 tracking-tight whitespace-nowrap shrink-0">
+                {formatCurrencyBRL(filteredTotal)}
+              </span>
+            </div>
+          )}
         </div>
       </div>
 
