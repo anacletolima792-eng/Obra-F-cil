@@ -38,30 +38,24 @@ export const ExpenseItem: React.FC<ExpenseItemProps> = ({
           <span className="text-[10px] font-medium text-slate-400 dark:text-slate-400">
             {expense.date}
           </span>
-        </div>
 
-        {/* Description title and receipt photo thumbnail on the same line */}
-        <div className="mt-0.5 flex items-center justify-between gap-2.5 min-w-0">
-          <h3 className="text-[13.5px] sm:text-[14.5px] font-bold text-slate-800 dark:text-slate-100 leading-snug tracking-tight break-words min-w-0 flex-1">
-            {expense.description}
-          </h3>
-
+          {/* Receipt button if attached */}
           {expense.receiptUrl && (
             <button
               type="button"
               onClick={() => onViewReceipt(expense.receiptUrl!, expense.description)}
+              className="inline-flex items-center bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 text-[9px] font-bold px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-800 transition-colors cursor-pointer tracking-wide"
               title="Ver foto do comprovante"
-              aria-label="Ver foto do comprovante"
-              className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-slate-300/80 dark:border-[#32568c] bg-slate-100 dark:bg-[#0f1b2d] shadow-2xs hover:opacity-90 active:scale-95 transition-all cursor-pointer"
             >
-              <img
-                src={expense.receiptUrl}
-                alt={`Nota fiscal - ${expense.description}`}
-                className="w-full h-full object-cover"
-              />
+              NOTA
             </button>
           )}
         </div>
+
+        {/* Description title */}
+        <h3 className="mt-0.5 text-[13.5px] sm:text-[14.5px] font-bold text-slate-800 dark:text-slate-100 leading-snug tracking-tight break-words">
+          {expense.description}
+        </h3>
       </div>
 
       {/* Right section: Amount and action buttons */}
