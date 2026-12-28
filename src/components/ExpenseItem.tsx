@@ -53,7 +53,7 @@ export const ExpenseItem: React.FC<ExpenseItemProps> = ({
         </div>
 
         {/* Description title */}
-        <h3 className="mt-0.5 text-xs sm:text-[13px] font-bold text-slate-800 dark:text-slate-100 leading-snug tracking-tight break-words">
+        <h3 className="mt-0.5 text-[13.5px] sm:text-[14.5px] font-bold text-slate-800 dark:text-slate-100 leading-snug tracking-tight break-words">
           {expense.description}
         </h3>
       </div>
@@ -61,7 +61,7 @@ export const ExpenseItem: React.FC<ExpenseItemProps> = ({
       {/* Right section: Amount and action buttons */}
       <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
         {/* Formatted amount */}
-        <span className="text-xs sm:text-[13px] font-bold text-slate-900 dark:text-white tracking-tight">
+        <span className="text-[13.5px] sm:text-[14.5px] font-bold text-slate-900 dark:text-white tracking-tight">
           {formatCurrencyBRL(expense.amount)}
         </span>
 
